@@ -1,0 +1,178 @@
+.zoom-controls {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 140px;
+}
+
+.zoom-info {
+  text-align: center;
+  padding: 0.25rem 0;
+}
+
+.zoom-percentage {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.zoom-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.zoom-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  border-radius: 8px;
+  background: rgba(248, 250, 252, 0.8);
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.zoom-button:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+.zoom-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.reset-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.reset-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.zoom-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(226, 232, 240, 0.3);
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.instruction-item i {
+  width: 12px;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+/* Dark Mode */
+.dark-mode .zoom-controls {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(71, 85, 105, 0.3);
+}
+
+.dark-mode .zoom-percentage {
+  color: #f1f5f9;
+}
+
+.dark-mode .zoom-button {
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: #94a3b8;
+}
+
+.dark-mode .zoom-button:hover:not(:disabled) {
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.dark-mode .zoom-instructions {
+  border-color: rgba(71, 85, 105, 0.3);
+}
+
+.dark-mode .instruction-item {
+  color: #94a3b8;
+}
+
+.dark-mode .instruction-item i {
+  color: #64748b;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .zoom-controls {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    min-width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+  
+  .zoom-info {
+    order: 2;
+    flex: 1;
+    text-align: center;
+  }
+  
+  .zoom-buttons {
+    order: 1;
+    gap: 0.75rem;
+  }
+  
+  .zoom-instructions {
+    display: none;
+  }
+  
+  .zoom-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .zoom-controls {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .zoom-buttons {
+    gap: 0.5rem;
+  }
+  
+  .zoom-button {
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,216 @@
+/* Dark Mode CSS Variables and Styles */
+
+:root {
+  /* Light mode colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --border-primary: #e2e8f0;
+  --border-secondary: #cbd5e1;
+  --accent-primary: #3b82f6;
+  --accent-secondary: #10b981;
+  --surface-glass: rgba(255, 255, 255, 0.95);
+  --surface-glass-border: rgba(255, 255, 255, 0.2);
+}
+
+.dark-mode {
+  /* Dark mode colors */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --border-primary: #475569;
+  --border-secondary: #64748b;
+  --accent-primary: #60a5fa;
+  --accent-secondary: #34d399;
+  --surface-glass: rgba(30, 41, 59, 0.95);
+  --surface-glass-border: rgba(71, 85, 105, 0.3);
+}
+
+/* Dark mode body and root styles */
+.dark-mode body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  color: var(--text-primary);
+}
+
+.dark-mode .seat-map {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Dark mode header */
+.dark-mode .seat-map__header {
+  background: var(--surface-glass);
+  border-color: var(--surface-glass-border);
+}
+
+.dark-mode .seat-map__title {
+  color: var(--text-primary);
+}
+
+.dark-mode .seat-map__subtitle {
+  color: var(--text-secondary);
+}
+
+/* Dark mode venue and sidebar */
+.dark-mode .seat-map__venue {
+  background: var(--surface-glass);
+  border-color: var(--surface-glass-border);
+}
+
+.dark-mode .seat-map__svg {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(51, 65, 85, 0.8) 100%);
+  border-color: var(--surface-glass-border);
+}
+
+/* Dark mode stage */
+.dark-mode .venue-stage__indicator {
+  background: var(--surface-glass);
+  border-color: var(--surface-glass-border);
+  color: var(--text-primary);
+}
+
+/* Dark mode seats */
+.dark-mode .seat--available .seat-background {
+  fill: rgba(16, 185, 129, 0.1);
+  stroke: #10b981;
+}
+
+.dark-mode .seat--selected .seat-background {
+  fill: rgba(59, 130, 246, 0.2);
+  stroke: #3b82f6;
+}
+
+.dark-mode .seat--reserved .seat-background {
+  fill: rgba(245, 158, 11, 0.1);
+  stroke: #f59e0b;
+}
+
+.dark-mode .seat--sold .seat-background {
+  fill: rgba(239, 68, 68, 0.1);
+  stroke: #ef4444;
+}
+
+.dark-mode .seat--held .seat-background {
+  fill: rgba(139, 92, 246, 0.1);
+  stroke: #8b5cf6;
+}
+
+/* Dark mode seat icons */
+.dark-mode .seat--available .seat-icon {
+  color: #34d399;
+}
+
+.dark-mode .seat--selected .seat-icon {
+  color: #60a5fa;
+}
+
+.dark-mode .seat--reserved .seat-icon {
+  color: #fbbf24;
+}
+
+.dark-mode .seat--sold .seat-icon {
+  color: #f87171;
+}
+
+.dark-mode .seat--held .seat-icon {
+  color: #a78bfa;
+}
+
+/* Dark mode heat map colors (enhanced for dark mode) */
+.dark-mode .seat--heatmap.seat--tier-1 .seat-background {
+  fill: rgba(16, 185, 129, 0.8) !important;
+  stroke: #10b981 !important;
+}
+
+.dark-mode .seat--heatmap.seat--tier-2 .seat-background {
+  fill: rgba(245, 158, 11, 0.8) !important;
+  stroke: #f59e0b !important;
+}
+
+.dark-mode .seat--heatmap.seat--tier-3 .seat-background {
+  fill: rgba(239, 68, 68, 0.8) !important;
+  stroke: #ef4444 !important;
+}
+
+.dark-mode .seat--heatmap.seat--tier-4 .seat-background {
+  fill: rgba(139, 92, 246, 0.8) !important;
+  stroke: #8b5cf6 !important;
+}
+
+/* Dark mode toast notifications */
+.dark-mode .toast--success {
+  background: rgba(16, 185, 129, 0.9);
+}
+
+.dark-mode .toast--error {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+.dark-mode .toast--warning {
+  background: rgba(245, 158, 11, 0.9);
+}
+
+.dark-mode .toast--info {
+  background: rgba(59, 130, 246, 0.9);
+}
+
+/* Dark mode scrollbar */
+.dark-mode .seat-map__sidebar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+.dark-mode .seat-map__sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Smooth transitions for dark mode toggle */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* High contrast mode support for dark mode */
+@media (prefers-contrast: high) {
+  .dark-mode .seat--available .seat-background {
+    fill: #000000;
+    stroke: #ffffff;
+    stroke-width: 3;
+  }
+  
+  .dark-mode .seat--selected .seat-background {
+    fill: #ffffff;
+    stroke: #000000;
+    stroke-width: 3;
+  }
+  
+  .dark-mode .seat--available .seat-icon {
+    color: #ffffff;
+  }
+  
+  .dark-mode .seat--selected .seat-icon {
+    color: #000000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .dark-mode .seat-map {
+    animation: none;
+  }
+  
+  .dark-mode body {
+    animation: none;
+  }
+  
+  * {
+    transition: none;
+  }
+}
